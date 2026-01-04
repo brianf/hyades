@@ -16,15 +16,9 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) OWASP Foundation. All Rights Reserved.
  */
-package org.dependencytrack.notification.config;
+package org.dependencytrack.apiserver.model;
 
-import io.smallrye.config.ConfigMapping;
+import java.util.Map;
 
-@ConfigMapping(prefix = "parallel-consumer")
-public interface ParallelConsumerConfig {
-
-    int maxConcurrency();
-
-    RetryConfig retry();
-
+public record UpdateExtensionConfigRequest(Map<String, Object> config) {
 }
